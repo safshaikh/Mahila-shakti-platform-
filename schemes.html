@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes - Mahila Shakti</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+        .scheme-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+        }
+        .scheme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .scheme-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            background: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scheme-img img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .scheme-img i { font-size: 3rem; color: #eee; position: absolute; }
+        .scheme-img img { position: relative; z-index: 1; }
+
+        .scheme-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .badge {
+            background: rgba(142, 68, 173, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+        .scheme-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #333; line-height: 1.4; }
+        .scheme-card p { font-size: 0.85rem; color: #666; margin-bottom: 20px; line-height: 1.5; flex-grow: 1; }
+        .btn-view {
+            padding: 10px 20px; background: var(--primary-color); color: white; border-radius: 8px;
+            text-decoration: none; text-align: center; font-size: 0.9rem; font-weight: 500; transition: background 0.3s;
+        }
+        .btn-view:hover { background: #7d3c98; }
+
+        .search-container {
+            margin-bottom: 30px; display: flex; gap: 10px; background: #fff; padding: 15px;
+            border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .search-input-wrapper { flex-grow: 1; position: relative; }
+        .search-input-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #999; }
+        .search-input-wrapper input {
+            width: 100%; padding: 12px 12px 12px 45px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; outline: none;
+        }
+
+        @media (max-width: 600px) {
+            .schemes-grid { grid-template-columns: 1fr; }
+            .search-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Mahila Shakti</h2>
+                <p>Welcome, <span class="user-role-name">User</span></p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span data-lang-key="nav_dashboard">Dashboard</span></a></li>
+                <li><a href="members.html"><i class="fas fa-users"></i> <span data-lang-key="nav_members">Members</span></a></li>
+                <li><a href="finances.html"><i class="fas fa-rupee-sign"></i> <span data-lang-key="nav_finances">Finances</span></a></li>
+                <li><a href="education.html"><i class="fas fa-book-open"></i> <span data-lang-key="nav_education">Education</span></a></li>
+                <li><a href="schemes.html" class="active"><i class="fas fa-landmark"></i> <span data-lang-key="nav_schemes">Schemes</span></a></li>
+                <li><a href="community.html"><i class="fas fa-bullhorn"></i> <span data-lang-key="nav_community">Announcements</span></a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> <span data-lang-key="nav_logout">Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header animate__animated animate__fadeIn">
+                <h1 data-lang-key="nav_schemes">Government Schemes</h1>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle fa-2x"></i>
+                    <span id="user-profile-name">Admin User</span>
+                </div>
+            </header>
+
+            <div class="search-container animate__animated animate__fadeInDown">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="scheme-search" placeholder="Search for schemes...">
+                </div>
+                <button class="btn btn-primary" style="padding: 0 30px;">Filter</button>
+            </div>
+
+            <div class="schemes-grid">
+                <!-- Scheme 1 -->
+                <div class="scheme-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="scheme-img">
+                        <i class="fas fa-university"></i>
+                        <img src="https://images.unsplash.com/photo-1591522810850-58128c5fb089?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Finance" onerror="this.style.display='none'">
+                    </div>
+                    <div class="scheme-content">
+                        <span class="badge">Financial Aid</span>
+                        <h3>PM Mudra Yojana</h3>
+                        <p>Providing loans up to ₹10 Lakhs to non-corporate, non-farm small/micro enterprises.</p>
+                        <a href="#" class="btn-view">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Scheme 2 -->
+                <div class="scheme-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="scheme-img">
+                        <i class="fas fa-graduation-cap"></i>
+                        <img src="https://images.unsplash.com/photo-1542810634-7bc2770ad7dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Beti Bachao" onerror="this.style.display='none'">
+                    </div>
+                    <div class="scheme-content">
+                        <span class="badge">Education</span>
+                        <h3>Beti Bachao Beti Padhao</h3>
+                        <p>A flagship program aimed at improving gender balance and ensuring the protection and education of girls.</p>
+                        <a href="#" class="btn-view">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Scheme 3 -->
+                <div class="scheme-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="scheme-img">
+                        <i class="fas fa-shopping-bag"></i>
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Empowerment" onerror="this.style.display='none'">
+                    </div>
+                    <div class="scheme-content">
+                        <span class="badge">Empowerment</span>
+                        <h3>Mahila E-Haat</h3>
+                        <p>An online marketing platform to support women entrepreneurs in selling their products.</p>
+                        <a href="#" class="btn-view">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

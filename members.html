@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Mahila Shakti</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .member-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #eee;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+        .member-card h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .member-card p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .member-stats {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .stat-item h4 {
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+        .stat-item span {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        .add-member-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .modal button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Mahila Shakti</h2>
+                <p>Welcome, Admin</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="members.html" class="active"><i class="fas fa-users"></i> Members</a></li>
+                <li><a href="finances.html"><i class="fas fa-rupee-sign"></i> Finances</a></li>
+                <li><a href="education.html"><i class="fas fa-book-open"></i> Education</a></li>
+                <li><a href="schemes.html"><i class="fas fa-landmark"></i> Schemes</a></li>
+                <li><a href="community.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Group Members</h1>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle fa-2x"></i>
+                    <span id="user-profile-name">Admin User</span>
+                </div>
+            </header>
+
+            <button id="add-member-btn" class="add-member-btn admin-only"><i class="fas fa-plus"></i> Add New Member</button>
+
+            <!-- Add Member Modal -->
+            <div id="add-member-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Add New Member</h2>
+                    <form id="add-member-form">
+                        <input type="text" id="new-member-name" placeholder="Full Name" required>
+                        <input type="tel" id="new-member-phone" placeholder="Phone Number" required>
+                        <input type="email" id="new-member-email" placeholder="Email Address" required>
+                        <input type="number" id="new-member-savings" placeholder="Initial Savings (₹)" required>
+                        <button type="submit">Add Member</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="members-grid">
+                <!-- Members will be loaded here dynamically from the database -->
+                <p>Loading members...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

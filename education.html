@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education & Skills - Mahila Shakti</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .course-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(142, 68, 173, 0.15);
+        }
+        .course-img {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            background: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        /* Fallback icon if image fails */
+        .course-img i {
+            font-size: 3rem;
+            color: #ddd;
+            position: absolute;
+            z-index: 0;
+        }
+        .course-img img { position: relative; z-index: 1; }
+
+        .course-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            z-index: 2;
+        }
+        .course-content { padding: 20px; }
+        .course-content h3 { color: #333; margin-bottom: 10px; font-size: 1.1rem; }
+        .course-content p { font-size: 0.85rem; color: #666; margin-bottom: 15px; line-height: 1.4; }
+
+        .progress-container { margin-bottom: 15px; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 0.75rem; color: #888; margin-bottom: 5px; }
+        .progress-bar { background: #eee; border-radius: 10px; height: 6px; width: 100%; }
+        .progress-fill { background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); height: 100%; border-radius: 10px; }
+
+        .btn-start {
+            display: block; width: 100%; padding: 10px; text-align: center; background: var(--primary-color);
+            color: white; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.9rem;
+            border: none; cursor: pointer; transition: 0.3s;
+        }
+        .btn-start:hover { background: #7d3c98; }
+
+        @media (max-width: 600px) {
+            .education-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Mahila Shakti</h2>
+                <p>Welcome, <span class="user-role-name">User</span></p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span data-lang-key="nav_dashboard">Dashboard</span></a></li>
+                <li><a href="members.html"><i class="fas fa-users"></i> <span data-lang-key="nav_members">Members</span></a></li>
+                <li><a href="finances.html"><i class="fas fa-rupee-sign"></i> <span data-lang-key="nav_finances">Finances</span></a></li>
+                <li><a href="education.html" class="active"><i class="fas fa-book-open"></i> <span data-lang-key="nav_education">Education</span></a></li>
+                <li><a href="schemes.html"><i class="fas fa-landmark"></i> <span data-lang-key="nav_schemes">Schemes</span></a></li>
+                <li><a href="community.html"><i class="fas fa-bullhorn"></i> <span data-lang-key="nav_community">Announcements</span></a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> <span data-lang-key="nav_logout">Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header animate__animated animate__fadeIn">
+                <h1 data-lang-key="nav_education">Education & Skills</h1>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle fa-2x"></i>
+                    <span id="user-profile-name">Admin User</span>
+                </div>
+            </header>
+
+            <div class="education-grid">
+                <!-- Course 1 -->
+                <div class="course-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="course-img">
+                        <i class="fas fa-laptop-code"></i>
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Digital Literacy" onerror="this.style.display='none'">
+                        <div class="course-overlay">Digital</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Digital Literacy</h3>
+                        <p>Learn to use internet, mobile apps, and digital payments for your daily life.</p>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span><span>75%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                        </div>
+                        <a href="#" class="btn-start">Continue Learning</a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="course-img">
+                        <i class="fas fa-cut"></i>
+                        <img src="https://images.pexels.com/photos/4614234/pexels-photo-4614234.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tailoring" onerror="this.style.display='none'">
+                        <div class="course-overlay">Vocational</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Advanced Tailoring</h3>
+                        <p>Learn modern stitching, pattern making, and dress designing techniques.</p>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span><span>30%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+                        </div>
+                        <a href="#" class="btn-start">Continue Learning</a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="course-img">
+                        <i class="fas fa-balance-scale"></i>
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Financial" onerror="this.style.display='none'">
+                        <div class="course-overlay">Finance</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Financial Basics</h3>
+                        <p>Master the basics of saving, investing, and managing your family's budget.</p>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                        </div>
+                        <button class="btn-start">Start Course</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

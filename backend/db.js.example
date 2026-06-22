@@ -1,0 +1,16 @@
+const mysql = require('mysql2/promise');
+
+// Create a file named 'db.js' in this directory and copy this content into it.
+// Then, replace 'your_mysql_password' with your actual MySQL root password.
+
+const pool = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: 'your_mysql_password', // !!! IMPORTANT: Replace with your actual password in db.js
+    database: 'mahila_shakti',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
+
+module.exports = pool;

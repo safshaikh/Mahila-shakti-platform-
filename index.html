@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahila Shakti - Women Empowerment Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        .feature-card { display: block; cursor: pointer; }
+        .info-section { padding: 60px 0; text-align: center; }
+        .info-section h2 { font-size: 2rem; margin-bottom: 20px; color: var(--primary-color); }
+        .info-section p { max-width: 700px; margin: 0 auto 30px; color: #555; padding: 0 15px; }
+        .contact-form { max-width: 500px; margin: 0 auto; text-align: left; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 90%; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .contact-form button { width: 100%; padding: 12px; font-size: 1.1rem; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 60px 0; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-buttons .btn { margin: 10px 5px; width: 80%; }
+            .feature-grid { grid-template-columns: 1fr; padding: 0 20px; }
+            .navbar .container { padding: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hands-holding-circle"></i> Mahila Shakti
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-lang-key="home">Home</a></li>
+                <li><a href="#about" data-lang-key="about">About</a></li>
+                <li><a href="#features" data-lang-key="features">Features</a></li>
+                <li><a href="#contact" data-lang-key="contact">Contact</a></li>
+                <li><select id="lang-selector">
+                    <option value="en">English</option>
+                    <option value="mr">Marathi</option>
+                    <option value="hi">Hindi</option>
+                </select></li>
+                <li><a href="#login" class="btn-login" data-lang-key="login">Login</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content animate__animated animate__fadeIn">
+                <h1 data-lang-key="hero_title">Empowering Women, Building Future</h1>
+                <p data-lang-key="hero_desc">Join the Mahila Bachat Gat revolution. Manage finances, learn new skills, and access government schemes easily.</p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn btn-primary" data-lang-key="join_now">Join Now</a>
+                    <a href="#features" class="btn btn-secondary" data-lang-key="learn_more">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title" data-lang-key="features_title">Our Key Features</h2>
+            <div class="feature-grid">
+                <a href="finances.html" class="feature-card animate__animated animate__zoomIn">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3 data-lang-key="feat_finance">Financial Tracking</h3>
+                    <p data-lang-key="feat_finance_desc">Easy management of Bachat Gat savings, loans, and EMI tracking.</p>
+                </a>
+                <a href="education.html" class="feature-card animate__animated animate__zoomIn" style="animation-delay: 0.1s;">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3 data-lang-key="feat_edu">Education & Skills</h3>
+                    <p data-lang-key="feat_edu_desc">Access digital literacy lessons and skill development courses.</p>
+                </a>
+                <a href="schemes.html" class="feature-card animate__animated animate__zoomIn" style="animation-delay: 0.2s;">
+                    <i class="fas fa-landmark"></i>
+                    <h3 data-lang-key="feat_schemes">Government Schemes</h3>
+                    <p data-lang-key="feat_schemes_desc">Stay updated with the latest government schemes for women.</p>
+                </a>
+                <a href="community.html" class="feature-card animate__animated animate__zoomIn" style="animation-delay: 0.3s;">
+                    <i class="fas fa-comments"></i>
+                    <h3 data-lang-key="feat_community">Community</h3>
+                    <p data-lang-key="feat_community_desc">Connect with other members and stay informed about meetings.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="info-section" style="background-color: #fff;">
+        <div class="container">
+            <h2 data-lang-key="about_title">About Us</h2>
+            <p data-lang-key="about_desc">Mahila Shakti is a platform dedicated to the empowerment of women. We believe that financial independence and education are the keys to a better future. Our platform connects Self-Help Groups (Bachat Gats), NGOs, and Government bodies to create a seamless ecosystem for growth.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="info-section">
+        <div class="container">
+            <h2 data-lang-key="contact_title">Contact Us</h2>
+            <p data-lang-key="contact_desc">Have questions? Reach out to us.</p>
+            <div class="contact-form animate__animated animate__fadeIn">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button class="btn btn-primary" data-lang-key="send_msg">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-box animate__animated animate__pulse">
+                    <h2 data-lang-key="login_title">Login to Your Account</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label data-lang-key="phone_email">Phone Number / Email</label>
+                            <input type="text" id="loginId" placeholder="Enter your ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-key="password">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" data-lang-key="login">Login</button>
+                    </form>
+                    <p class="switch-auth"><span data-lang-key="new_here">New here?</span> <a href="signup.html" data-lang-key="create_account">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Mahila Shakti Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

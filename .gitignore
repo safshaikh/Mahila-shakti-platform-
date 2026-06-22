@@ -1,0 +1,10 @@
+# IDE and OS files
+.idea/
+*.DS_Store
+
+# Node.js dependencies
+node_modules/
+
+# Sensitive configuration files
+# IMPORTANT: This prevents your database password from being uploaded.
+backend/db.js
